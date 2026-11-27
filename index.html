@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,6 +8,7 @@
 <title>Study with Rabie</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -260,80 +262,6 @@ padding:30px 10px 10px;
 direction:ltr;
 }
 
-.chat-box{
-background:var(--card);
-border:1px solid var(--border);
-border-radius:20px;
-padding:15px;
-margin-bottom:15px;
-}
-
-.chat-messages{
-height:48vh;
-min-height:280px;
-max-height:500px;
-overflow-y:auto;
-display:flex;
-flex-direction:column;
-gap:12px;
-padding:10px 3px;
-}
-
-.message{
-padding:12px 15px;
-border-radius:17px;
-max-width:85%;
-overflow-wrap:anywhere;
-}
-
-.message.user{
-align-self:flex-start;
-background:var(--soft);
-}
-
-.message.admin{
-align-self:flex-end;
-background:var(--accent);
-color:white;
-}
-
-.message small{
-display:block;
-font-size:10px;
-margin-bottom:5px;
-opacity:.8;
-}
-
-.message p{font-size:14px;white-space:pre-wrap}
-
-.chat-input-row{
-display:flex;
-gap:8px;
-margin-top:10px;
-}
-
-.chat-input-row input{flex:1;min-width:0;margin:0}
-
-.chat-send{
-background:var(--accent);
-color:white;
-padding:12px 17px;
-border-radius:13px;
-font-weight:900;
-}
-
-.thread-card{
-background:var(--card);
-border:1px solid var(--border);
-border-radius:18px;
-padding:16px;
-margin-bottom:12px;
-cursor:pointer;
-}
-
-.thread-card h3{font-size:15px;margin-bottom:5px}
-.thread-card p{font-size:12px;color:var(--muted)}
-
 .notice{
 background:var(--soft);
 padding:14px;
@@ -354,7 +282,6 @@ margin-bottom:18px;
 <body>
 
 <!-- شاشة البداية -->
-
 <section id="welcome" class="screen active">
 <div class="welcome">
 <div class="welcome-content">
@@ -362,7 +289,6 @@ margin-bottom:18px;
 <div class="welcome-name">Study with Rabie</div>
 
 <h1 class="welcome-title">ابدأ رحلتك التعليمية</h1>
-
 <p class="welcome-sub">Welcome to Study with Rabie</p>
 
 <button class="primary-btn" onclick="enterApp()">ابدأ الآن ←</button>
@@ -374,14 +300,13 @@ margin-bottom:18px;
 </section>
 
 <!-- الشاشة الرئيسية -->
-
 <section id="main" class="screen">
 <div class="container">
 
 <header class="header">
 <div class="brand">Study with Rabie</div>
 <div class="header-actions">
-<button class="small-btn" onclick="openChat()">💬 اسألني</button>
+<button class="small-btn" onclick="openWhatsApp()">💬 اسألني</button>
 <button class="icon-btn" onclick="toggleTheme()">☾</button>
 </div>
 </header>
@@ -394,19 +319,17 @@ margin-bottom:18px;
 <div id="subjectsGrid" class="grid"></div>
 
 <div class="footer">Development by Mohamed Rabie Salem</div>
-
 </div>
 </section>
 
 <!-- الأقسام -->
-
 <section id="sectionsScreen" class="screen">
 <div class="container">
 
 <header class="header">
 <div class="brand">Study with Rabie</div>
 <div class="header-actions">
-<button class="small-btn" onclick="openChat()">💬 اسألني</button>
+<button class="small-btn" onclick="openWhatsApp()">💬 اسألني</button>
 <button class="icon-btn" onclick="toggleTheme()">☾</button>
 </div>
 </header>
@@ -419,19 +342,17 @@ margin-bottom:18px;
 <div id="sectionsGrid" class="grid"></div>
 
 <div class="footer">Development by Mohamed Rabie Salem</div>
-
 </div>
 </section>
 
 <!-- المحتويات -->
-
 <section id="contentScreen" class="screen">
 <div class="container">
 
 <header class="header">
 <div class="brand">Study with Rabie</div>
 <div class="header-actions">
-<button class="small-btn" onclick="openChat()">💬 اسألني</button>
+<button class="small-btn" onclick="openWhatsApp()">💬 اسألني</button>
 <button class="icon-btn" onclick="toggleTheme()">☾</button>
 </div>
 </header>
@@ -444,12 +365,10 @@ margin-bottom:18px;
 <div id="contentList"></div>
 
 <!-- إضافة المحتوى للأدمن فقط -->
-
 <div id="adminAddBox" class="add-box" style="display:none">
 <h3>＋ إضافة محتوى جديد</h3>
 
 <input class="input" id="itemName" placeholder="اسم المحتوى">
-
 <input class="input" id="itemUrl" placeholder="رابط المحتوى">
 
 <button class="primary-btn" onclick="addLink()">إضافة الرابط</button>
@@ -457,126 +376,18 @@ margin-bottom:18px;
 <div style="height:14px"></div>
 
 <label for="fileUpload" class="file-label">📁 اختر ملف من جهازك</label>
-
 <input type="file" class="file-input" id="fileUpload" onchange="addFile(event)">
 
-</div>
-
-<div class="footer">Development by Mohamed Rabie Salem</div>
-
-</div>
-</section>
-
-<!-- الشات -->
-
-<section id="chatScreen" class="screen">
-<div class="container">
-
-<header class="header">
-<div class="brand">Study with Rabie</div>
-<div class="header-actions">
-<button class="icon-btn" onclick="toggleTheme()">☾</button>
-</div>
-</header>
-
-<button class="back-btn" onclick="goMain()">→ رجوع</button>
-
-<h1 class="page-title">💬 اسألني</h1>
-<p class="page-sub">ابعت سؤالك وسيتم الرد عليك</p>
-
-<div id="chatIdentity" class="add-box">
-<h3>ابدأ محادثتك</h3>
-
-<input class="input" id="chatUserName" placeholder="اكتب اسمك">
-
-<input class="input" id="chatCode" placeholder="كود المحادثة (لو عندك)">
-
-<button class="primary-btn" onclick="startChat()">دخول المحادثة</button>
-
-<p style="font-size:12px;color:var(--muted);margin-top:12px">
-لو أول مرة تدخل، اكتب اسمك وسيتم إنشاء محادثة بكود خاص.
-احتفظ بالكود للدخول مرة أخرى.
+<p style="font-size:12px;color:var(--muted);margin-top:8px">
+الملفات والروابط المضافة ستظهر لجميع الطلاب.
 </p>
 </div>
 
-<div id="chatArea" style="display:none">
-
-<div class="notice" id="chatCodeNotice"></div>
-
-<div class="chat-box">
-<div class="chat-messages" id="chatMessages"></div>
-
-<div class="chat-input-row">
-<input class="input" id="chatMessageInput" placeholder="اكتب رسالتك هنا...">
-<button class="chat-send" onclick="sendMessage()">إرسال</button>
-</div>
-</div>
-
-<button class="small-btn" onclick="exitChat()">تغيير المحادثة</button>
-
-</div>
-
 <div class="footer">Development by Mohamed Rabie Salem</div>
-
-</div>
-</section>
-
-<!-- لوحة الأدمن -->
-
-<section id="adminScreen" class="screen">
-<div class="container">
-
-<header class="header">
-<div class="brand">Study with Rabie</div>
-<div class="header-actions">
-<button class="icon-btn" onclick="toggleTheme()">☾</button>
-</div>
-</header>
-
-<button class="back-btn" onclick="goMain()">→ رجوع</button>
-
-<h1 class="page-title">لوحة الأدمن</h1>
-<p class="page-sub">إدارة محادثات المستخدمين</p>
-
-<div id="adminThreads"></div>
-
-<div class="footer">Development by Mohamed Rabie Salem</div>
-
-</div>
-</section>
-
-<!-- محادثة الأدمن -->
-
-<section id="adminChatScreen" class="screen">
-<div class="container">
-
-<header class="header">
-<div class="brand">Study with Rabie</div>
-<div class="header-actions">
-<button class="icon-btn" onclick="toggleTheme()">☾</button>
-</div>
-</header>
-
-<button class="back-btn" onclick="openAdmin()">→ رجوع</button>
-
-<h1 class="page-title" id="adminChatTitle"></h1>
-
-<div class="chat-box">
-<div class="chat-messages" id="adminMessages"></div>
-
-<div class="chat-input-row">
-<input class="input" id="adminReplyInput" placeholder="اكتب ردك...">
-<button class="chat-send" onclick="adminReply()">رد</button>
-</div>
-</div>
-
-<div class="footer">Development by Mohamed Rabie Salem</div>
-
 </div>
 </section>
 
 <!-- تسجيل الأدمن -->
-
 <section id="adminLoginScreen" class="screen">
 <div class="container">
 
@@ -589,35 +400,74 @@ margin-bottom:18px;
 
 <div class="add-box">
 <h1 class="page-title">دخول الأدمن</h1>
-<p class="page-sub">الدخول لإدارة المحتويات والمحادثات</p>
+<p class="page-sub">الدخول لإدارة المحتويات</p>
 
-<input class="input" id="adminPassword" type="password" placeholder="كلمة مرور الأدمن">
+<input class="input" id="adminEmail" type="email" placeholder="البريد الإلكتروني">
+<input class="input" id="adminPassword" type="password" placeholder="كلمة المرور">
 
-<button class="primary-btn" onclick="adminLogin()">دخول</button>
+<button class="primary-btn" id="adminLoginButton" onclick="adminLogin()">دخول</button>
 </div>
 
 <div class="footer">Development by Mohamed Rabie Salem</div>
+</div>
+</section>
 
+<!-- لوحة الأدمن -->
+<section id="adminScreen" class="screen">
+<div class="container">
+
+<header class="header">
+<div class="brand">Study with Rabie</div>
+<div class="header-actions">
+<button class="small-btn" onclick="adminLogout()">تسجيل الخروج</button>
+<button class="icon-btn" onclick="toggleTheme()">☾</button>
+</div>
+</header>
+
+<button class="back-btn" onclick="goMain()">→ رجوع</button>
+
+<h1 class="page-title">لوحة الأدمن</h1>
+<p class="page-sub">أنت الآن مسجل دخول كأدمن</p>
+
+<div class="notice">
+يمكنك الدخول إلى أي مادة ثم إضافة الروابط والملفات أو حذف المحتوى.
+</div>
+
+<div class="footer">Development by Mohamed Rabie Salem</div>
 </div>
 </section>
 
 <script>
 
 /* =========================
-   إعدادات
+   إعدادات Supabase
 ========================= */
 
-// غيّر كلمة المرور دي
-const ADMIN_PASSWORD="Rabie12345";
+const SUPABASE_URL = "https://yrgsvxqwxrrbkevjysyq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3K627odSAngRI2Un3TL2VA_H18bbZyL";
 
-// تذكر أن كلمة المرور داخل HTML ليست حماية حقيقية
-// استخدم Firebase للحماية الفعلية.
+const STORAGE_BUCKET = "study-files";
 
-let isAdmin=false;
-let currentSubject='';
-let currentSection='';
-let currentChatCode='';
-let selectedAdminCode='';
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+let isAdmin = false;
+let currentSubject = '';
+let currentSection = '';
+
+/* =========================
+   واتساب
+========================= */
+
+function openWhatsApp(){
+window.open(
+'https://wa.me/201092460725',
+'_blank',
+'noopener'
+);
+}
 
 /* =========================
    التنقل
@@ -629,7 +479,7 @@ document.querySelectorAll('.screen').forEach(s=>{
 s.classList.remove('active');
 });
 
-const screen=document.getElementById(id);
+const screen = document.getElementById(id);
 
 if(screen){
 screen.classList.add('active');
@@ -646,6 +496,7 @@ function goSections(){showScreen('sectionsScreen')}
 ========================= */
 
 function toggleTheme(){
+
 document.body.classList.toggle('dark');
 
 localStorage.setItem(
@@ -697,12 +548,10 @@ card.innerHTML=`
 `;
 
 card.style.animation=`in .3s ${index*.04}s both`;
-
 card.onclick=()=>openSubject(subject.name);
 
 grid.appendChild(card);
 });
-
 }
 
 renderSubjects();
@@ -734,10 +583,6 @@ grid.appendChild(card);
 showScreen('sectionsScreen');
 }
 
-/* =========================
-   محتويات المواد
-========================= */
-
 function openSection(id,name){
 
 currentSection=id;
@@ -745,41 +590,47 @@ currentSection=id;
 document.getElementById('contentTitle').textContent=
 currentSubject+' - '+name;
 
-renderContents();
-
 showScreen('contentScreen');
+renderContents();
 }
 
-function getContents(){
-try{
-return JSON.parse(localStorage.getItem('rabie_contents')||'[]');
-}catch(e){
-return [];
-}
-}
+/* =========================
+   تحميل المحتويات من Supabase
+========================= */
 
-function saveContents(data){
-localStorage.setItem('rabie_contents',JSON.stringify(data));
-}
-
-function getCurrentItems(){
-return getContents().filter(item=>
-item.subject===currentSubject &&
-item.section===currentSection
-);
-}
-
-function renderContents(){
+async function renderContents(){
 
 const list=document.getElementById('contentList');
 const addBox=document.getElementById('adminAddBox');
 
-list.innerHTML='';
+list.innerHTML=`
+<div class="empty">جاري تحميل المحتويات...</div>
+`;
+
 addBox.style.display=isAdmin?'block':'none';
 
-const items=getCurrentItems();
+const {data,error}=await db
+.from('study_contents')
+.select('*')
+.eq('subject',currentSubject)
+.eq('section',currentSection)
+.order('created_at',{ascending:false});
 
-if(items.length===0){
+if(error){
+
+console.error(error);
+
+list.innerHTML=`
+<div class="empty">
+حدث خطأ أثناء تحميل المحتويات.<br>
+حاول تحديث الصفحة.
+</div>
+`;
+
+return;
+}
+
+if(!data || data.length===0){
 
 list.innerHTML=`
 <div class="empty">
@@ -791,7 +642,9 @@ list.innerHTML=`
 return;
 }
 
-items.forEach(item=>{
+list.innerHTML='';
+
+data.forEach(item=>{
 
 const div=document.createElement('div');
 div.className='content-item';
@@ -800,10 +653,10 @@ const info=document.createElement('div');
 info.className='content-info';
 
 const h=document.createElement('h3');
-h.textContent=item.name;
+h.textContent=item.title;
 
 const p=document.createElement('p');
-p.textContent=item.type==='file'?'ملف':'رابط';
+p.textContent=isStorageFile(item.file_url)?'ملف':'رابط';
 
 info.appendChild(h);
 info.appendChild(p);
@@ -819,13 +672,12 @@ open.onclick=()=>openItem(item);
 
 actions.appendChild(open);
 
-// الحذف للأدمن فقط
 if(isAdmin){
 
 const del=document.createElement('button');
 del.className='delete-btn';
 del.textContent='حذف';
-del.onclick=()=>deleteItem(item.uid);
+del.onclick=()=>deleteItem(item);
 
 actions.appendChild(del);
 }
@@ -835,30 +687,59 @@ div.appendChild(actions);
 
 list.appendChild(div);
 });
+}
+
+/* =========================
+   تحديد ملفات Storage
+========================= */
+
+function isStorageFile(url){
+
+return typeof url==='string' &&
+url.includes('/storage/v1/object/public/'+STORAGE_BUCKET+'/');
 
 }
 
-function openItem(item){
+function getStoragePath(publicUrl){
 
-if(item.type==='file'){
+try{
 
-const a=document.createElement('a');
-a.href=item.data;
-a.download=item.name;
-a.click();
+const url=new URL(publicUrl);
 
-}else{
+const marker='/storage/v1/object/public/'+STORAGE_BUCKET+'/';
+const index=url.pathname.indexOf(marker);
 
-window.open(item.data,'_blank');
+if(index===-1)return null;
+
+return decodeURIComponent(
+url.pathname.substring(index+marker.length)
+);
+
+}catch(error){
+
+return null;
+
 }
 
 }
 
 /* =========================
-   إضافة المحتوى - أدمن
+   فتح المحتوى
 ========================= */
 
-function addLink(){
+function openItem(item){
+
+if(!item.file_url)return;
+
+window.open(item.file_url,'_blank','noopener');
+
+}
+
+/* =========================
+   إضافة رابط
+========================= */
+
+async function addLink(){
 
 if(!isAdmin){
 alert('إضافة المحتوى للأدمن فقط');
@@ -869,7 +750,7 @@ const name=document.getElementById('itemName').value.trim();
 const url=document.getElementById('itemUrl').value.trim();
 
 if(!name || !url){
-alert('اكتب الاسم والرابط');
+alert('اكتب اسم المحتوى والرابط');
 return;
 }
 
@@ -882,32 +763,43 @@ alert('الرابط غير صالح');
 return;
 }
 
-}catch(e){
+}catch(error){
+
 alert('الرابط غير صحيح');
 return;
+
 }
 
-const data=getContents();
-
-data.push({
-uid:Date.now().toString()+Math.random().toString(16).slice(2),
+const {error}=await db
+.from('study_contents')
+.insert([{
 subject:currentSubject,
 section:currentSection,
-name:name,
-type:'link',
-data:url
-});
+title:name,
+file_url:url
+}]);
 
-saveContents(data);
+if(error){
+
+console.error(error);
+alert('حدث خطأ أثناء إضافة الرابط: '+error.message);
+return;
+
+}
 
 document.getElementById('itemName').value='';
 document.getElementById('itemUrl').value='';
 
-renderContents();
+alert('تمت إضافة الرابط بنجاح');
+await renderContents();
 
 }
 
-function addFile(event){
+/* =========================
+   رفع الملفات إلى Storage
+========================= */
+
+async function addFile(event){
 
 if(!isAdmin){
 alert('رفع الملفات للأدمن فقط');
@@ -921,71 +813,234 @@ if(!file)return;
 
 const name=document.getElementById('itemName').value.trim()||file.name;
 
-const reader=new FileReader();
+const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+const filePath=
+currentSubject+'/'+
+currentSection+'/'+
+Date.now()+'_'+safeName;
 
-reader.onload=function(){
+try{
 
-const data=getContents();
-
-data.push({
-uid:Date.now().toString()+Math.random().toString(16).slice(2),
-subject:currentSubject,
-section:currentSection,
-name:name,
-type:'file',
-data:reader.result
+const {data:uploadData,error:uploadError}=await db
+.storage
+.from(STORAGE_BUCKET)
+.upload(filePath,file,{
+cacheControl:'3600',
+upsert:false
 });
 
-saveContents(data);
+if(uploadError){
+throw uploadError;
+}
+
+const {data:urlData}=db
+.storage
+.from(STORAGE_BUCKET)
+.getPublicUrl(uploadData.path);
+
+const publicUrl=urlData.publicUrl;
+
+const {error:insertError}=await db
+.from('study_contents')
+.insert([{
+subject:currentSubject,
+section:currentSection,
+title:name,
+file_url:publicUrl
+}]);
+
+if(insertError){
+
+await db.storage.from(STORAGE_BUCKET).remove([uploadData.path]);
+throw insertError;
+
+}
 
 document.getElementById('itemName').value='';
 event.target.value='';
 
-renderContents();
+alert('تم رفع الملف بنجاح');
+await renderContents();
 
-};
+}catch(error){
 
-reader.readAsDataURL(file);
+console.error(error);
+alert('حدث خطأ أثناء رفع الملف: '+error.message);
+event.target.value='';
+
 }
 
-function deleteItem(uid){
+}
+
+/* =========================
+   حذف المحتوى
+========================= */
+
+async function deleteItem(item){
 
 if(!isAdmin)return;
 
 if(!confirm('هل تريد حذف المحتوى؟'))return;
 
-const data=getContents().filter(item=>item.uid!==uid);
+try{
 
-saveContents(data);
-renderContents();
+if(isStorageFile(item.file_url)){
+
+const path=getStoragePath(item.file_url);
+
+if(!path){
+throw new Error('تعذر تحديد مسار الملف');
+}
+
+const {error:storageError}=await db
+.storage
+.from(STORAGE_BUCKET)
+.remove([path]);
+
+if(storageError)throw storageError;
+
+}
+
+const {error}=await db
+.from('study_contents')
+.delete()
+.eq('id',item.id);
+
+if(error)throw error;
+
+alert('تم حذف المحتوى');
+await renderContents();
+
+}catch(error){
+
+console.error(error);
+alert('حدث خطأ أثناء الحذف: '+error.message);
+
+}
+
 }
 
 /* =========================
-   دخول الأدمن
+   دخول الأدمن عبر Supabase
+========================= */
+
+async function checkAdmin(){
+
+const {data:{user},error:sessionError}=await db.auth.getUser();
+
+if(sessionError || !user){
+isAdmin=false;
+return false;
+}
+
+const {data,error}=await db
+.from('admin_users')
+.select('user_id')
+.eq('user_id',user.id)
+.maybeSingle();
+
+if(error){
+
+console.error(error);
+isAdmin=false;
+return false;
+
+}
+
+isAdmin=!!data;
+return isAdmin;
+
+}
+
+async function adminLogin(){
+
+const email=document.getElementById('adminEmail').value.trim();
+const password=document.getElementById('adminPassword').value;
+
+if(!email || !password){
+alert('اكتب البريد الإلكتروني وكلمة المرور');
+return;
+}
+
+const button=document.getElementById('adminLoginButton');
+button.disabled=true;
+button.textContent='جاري تسجيل الدخول...';
+
+try{
+
+const {data,error}=await db.auth.signInWithPassword({
+email:email,
+password:password
+});
+
+if(error)throw error;
+
+const {data:adminData,error:adminError}=await db
+.from('admin_users')
+.select('user_id')
+.eq('user_id',data.user.id)
+.maybeSingle();
+
+if(adminError)throw adminError;
+
+if(!adminData){
+
+await db.auth.signOut();
+isAdmin=false;
+alert('هذا الحساب ليس لديه صلاحية الأدمن');
+return;
+
+}
+
+isAdmin=true;
+
+document.getElementById('adminEmail').value='';
+document.getElementById('adminPassword').value='';
+
+alert('تم تسجيل الدخول بنجاح');
+openAdmin();
+
+}catch(error){
+
+console.error(error);
+alert('تعذر تسجيل الدخول: '+error.message);
+
+}finally{
+
+button.disabled=false;
+button.textContent='دخول';
+
+}
+
+}
+
+async function restoreAdminSession(){
+
+try{
+await checkAdmin();
+}catch(error){
+console.error(error);
+isAdmin=false;
+}
+
+}
+
+async function adminLogout(){
+
+await db.auth.signOut();
+isAdmin=false;
+
+alert('تم تسجيل الخروج');
+goMain();
+
+}
+
+/* =========================
+   لوحة الأدمن
 ========================= */
 
 function openAdminLogin(){
 showScreen('adminLoginScreen');
-}
-
-function adminLogin(){
-
-const password=document.getElementById('adminPassword').value;
-
-if(password===ADMIN_PASSWORD){
-
-isAdmin=true;
-
-document.getElementById('adminPassword').value='';
-
-openAdmin();
-
-}else{
-
-alert('كلمة المرور غير صحيحة');
-
-}
-
 }
 
 function openAdmin(){
@@ -995,277 +1050,9 @@ openAdminLogin();
 return;
 }
 
-renderAdminThreads();
 showScreen('adminScreen');
-}
-
-/* =========================
-   إدارة الشات
-========================= */
-
-function getThreads(){
-
-try{
-return JSON.parse(localStorage.getItem('rabie_chats')||'{}');
-}catch(e){
-return {};
-}
-}
-
-function saveThreads(data){
-localStorage.setItem('rabie_chats',JSON.stringify(data));
-}
-
-function openChat(){
-showScreen('chatScreen');
-}
-
-function startChat(){
-
-const name=document.getElementById('chatUserName').value.trim();
-const code=document.getElementById('chatCode').value.trim();
-
-if(code){
-
-const threads=getThreads();
-
-if(!threads[code]){
-alert('كود المحادثة غير موجود');
-return;
-}
-
-currentChatCode=code;
-
-}else{
-
-if(!name){
-alert('اكتب اسمك');
-return;
-}
-
-const threads=getThreads();
-
-let newCode;
-
-do{
-newCode=Math.random().toString(36).substring(2,9).toUpperCase();
-}while(threads[newCode]);
-
-threads[newCode]={
-name:name,
-messages:[],
-created:Date.now()
-};
-
-saveThreads(threads);
-
-currentChatCode=newCode;
 
 }
-
-document.getElementById('chatIdentity').style.display='none';
-document.getElementById('chatArea').style.display='block';
-
-document.getElementById('chatCodeNotice').textContent=
-'كود محادثتك: '+currentChatCode+
-' — احتفظ به للدخول مرة أخرى.';
-
-renderChat();
-
-}
-
-function exitChat(){
-
-currentChatCode='';
-
-document.getElementById('chatIdentity').style.display='block';
-document.getElementById('chatArea').style.display='none';
-
-document.getElementById('chatUserName').value='';
-document.getElementById('chatCode').value='';
-
-}
-
-function renderChat(){
-
-const box=document.getElementById('chatMessages');
-box.innerHTML='';
-
-const threads=getThreads();
-const thread=threads[currentChatCode];
-
-if(!thread)return;
-
-thread.messages.forEach(msg=>{
-
-const div=document.createElement('div');
-div.className='message '+(msg.sender==='admin'?'admin':'user');
-
-const small=document.createElement('small');
-small.textContent=msg.sender==='admin'?'الأدمن':'أنت';
-
-const p=document.createElement('p');
-p.textContent=msg.text;
-
-div.appendChild(small);
-div.appendChild(p);
-
-box.appendChild(div);
-});
-
-box.scrollTop=box.scrollHeight;
-}
-
-function sendMessage(){
-
-if(!currentChatCode)return;
-
-const input=document.getElementById('chatMessageInput');
-const textValue=input.value.trim();
-
-if(!textValue)return;
-
-const threads=getThreads();
-
-if(!threads[currentChatCode])return;
-
-threads[currentChatCode].messages.push({
-sender:'user',
-text:textValue,
-time:Date.now()
-});
-
-saveThreads(threads);
-
-input.value='';
-renderChat();
-
-}
-
-/* =========================
-   صندوق الأدمن
-========================= */
-
-function renderAdminThreads(){
-
-const box=document.getElementById('adminThreads');
-box.innerHTML='';
-
-const threads=getThreads();
-const codes=Object.keys(threads);
-
-if(codes.length===0){
-
-box.innerHTML=`
-<div class="empty">
-لا توجد محادثات حتى الآن
-</div>
-`;
-
-return;
-}
-
-codes.forEach(code=>{
-
-const thread=threads[code];
-
-const div=document.createElement('div');
-div.className='thread-card';
-
-const h=document.createElement('h3');
-h.textContent=thread.name;
-
-const p=document.createElement('p');
-p.textContent=
-'كود: '+code+
-' | الرسائل: '+thread.messages.length;
-
-div.appendChild(h);
-div.appendChild(p);
-
-div.onclick=()=>openAdminThread(code);
-
-box.appendChild(div);
-
-});
-
-}
-
-function openAdminThread(code){
-
-selectedAdminCode=code;
-
-const threads=getThreads();
-
-document.getElementById('adminChatTitle').textContent=
-'محادثة '+threads[code].name;
-
-renderAdminMessages();
-
-showScreen('adminChatScreen');
-
-}
-
-function renderAdminMessages(){
-
-const box=document.getElementById('adminMessages');
-box.innerHTML='';
-
-const threads=getThreads();
-const thread=threads[selectedAdminCode];
-
-if(!thread)return;
-
-thread.messages.forEach(msg=>{
-
-const div=document.createElement('div');
-div.className='message '+(msg.sender==='admin'?'admin':'user');
-
-const small=document.createElement('small');
-small.textContent=msg.sender==='admin'?'الأدمن':thread.name;
-
-const p=document.createElement('p');
-p.textContent=msg.text;
-
-div.appendChild(small);
-div.appendChild(p);
-
-box.appendChild(div);
-
-});
-
-box.scrollTop=box.scrollHeight;
-}
-
-function adminReply(){
-
-if(!isAdmin)return;
-
-const input=document.getElementById('adminReplyInput');
-const textValue=input.value.trim();
-
-if(!textValue)return;
-
-const threads=getThreads();
-
-if(!threads[selectedAdminCode])return;
-
-threads[selectedAdminCode].messages.push({
-sender:'admin',
-text:textValue,
-time:Date.now()
-});
-
-saveThreads(threads);
-
-input.value='';
-renderAdminMessages();
-
-}
-
-/* =========================
-   لوحة الأدمن
-========================= */
 
 function openAdminFromMain(){
 
@@ -1274,14 +1061,14 @@ openAdmin();
 }else{
 openAdminLogin();
 }
+
 }
 
 /* =========================
-   اختصارات لوحة الأدمن
+   اختصار فتح الأدمن
 ========================= */
 
 // الضغط 5 مرات على اسم التطبيق
-// يفتح تسجيل الأدمن
 
 let adminTapCount=0;
 let adminTapTimer=null;
@@ -1309,25 +1096,11 @@ openAdminFromMain();
 
 });
 
-/* Enter لإرسال الرسائل */
+/* =========================
+   استعادة جلسة الأدمن
+========================= */
 
-document.getElementById('chatMessageInput')
-.addEventListener('keydown',function(e){
-
-if(e.key==='Enter'){
-sendMessage();
-}
-
-});
-
-document.getElementById('adminReplyInput')
-.addEventListener('keydown',function(e){
-
-if(e.key==='Enter'){
-adminReply();
-}
-
-});
+restoreAdminSession();
 
 </script>
 
